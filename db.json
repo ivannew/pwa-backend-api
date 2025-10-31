@@ -1,0 +1,22 @@
+{
+  "productos": [
+    {
+      "id": 1,
+      "nombre": "Producto PWA 1",
+      "descripcion": "Datos consumidos de la API original simulada.",
+      "precio": 25.50
+    },
+    {
+      "id": 2,
+      "nombre": "Producto PWA 2",
+      "descripcion": "El precio es un dato en formato numérico.",
+      "precio": 149.99
+    },
+    {
+      "id": 3,
+      "nombre": "Producto PWA 3",
+      "descripcion": "Este PWA fue creado por el alumno.",
+      "precio": 99.00
+    }
+  ]
+}
