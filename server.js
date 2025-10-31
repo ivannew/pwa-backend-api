@@ -1,17 +1,16 @@
-const express = require('express');
-const cors = require('cors'); // 1. Importar cors
 const jsonServer = require('json-server');
+const cors = require('cors');
 const server = jsonServer.create();
-const router = jsonServer.router('db.json'); 
+const router = jsonServer.router('db.json');
 const middlewares = jsonServer.defaults();
 
-// Configurar el dominio permitido por CORS
-const allowedOrigin = 'https://pwa-frontend-cliente.vercel.app'; 
-
+// Configuración de CORS para permitir peticiones desde cualquier origen (necesario para el frontend)
+const allowedOrigins = ['*']; // En producción, se debería restringir a la URL de tu PWA
 server.use(cors({
-    origin: allowedOrigin, // 2. Permitir SOLO tu dominio de Vercel
-    methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
-    credentials: true
+  origin: allowedOrigins,
+  methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
+  credentials: true,
+  optionsSuccessStatus: 204
 }));
 
 server.use(middlewares);
